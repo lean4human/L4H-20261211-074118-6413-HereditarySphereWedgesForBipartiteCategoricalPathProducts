@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple bipartite graph in $\\mathcal{W}$.",
+      "id": "finite_simple_bipartite_input",
+      "lean_fragment": "  ∀ {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n    (∃ color : V → Bool, ∀ x y : V, G.Adj x y → color x ≠ color y) →\n    hereditaryW G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The path $P_n$ has vertices $1,\\ldots,n$, with consecutive vertices adjacent. The categorical product has vertex set $V(G)\\times V(P_n)$ and adjacency\n$$\n(x,i)\\sim_{G\\times P_n}(y,j)\n\\quad\\Longleftrightarrow\\quad\nx\\sim_G y \\;\\text{and}\\; |i-j|=1.\n$$",
+      "id": "path_and_categorical_adjacency",
+      "lean_fragment": "    ∀ n : ℕ, 0 < n →\n      let product : SimpleGraph (V × Fin n) :=\n        { Adj := fun x y => G.Adj x.1 y.1 ∧\n            (x.2.val + 1 = y.2.val ∨ y.2.val + 1 = x.2.val)\n          symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.elim Or.inr Or.inl⟩⟩\n          loopless := ⟨fun x h => G.loopless.irrefl x.1 h.1⟩ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $H$, write $I(H)$ for the geometric realization of the simplicial complex whose faces are the independent vertex sets of $H$.",
+      "id": "independence_complex_realization",
+      "lean_fragment": "  let independenceSpace {V : Type u} [DecidableEq V] (G : SimpleGraph V) :=\n    {x : V → ℝ // ∃ faces : Finset V,\n      (faces.Nonempty ∧ G.IsIndepSet (faces : Set V)) ∧\n      x ∈ convexHull ℝ ((fun a : V => Pi.single a (1 : ℝ)) '' (faces : Set V))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The wedges are formed by identifying chosen basepoints and may include zero-dimensional spheres. An empty wedge is a point.",
+      "id": "spheres_and_ordinary_wedges",
+      "lean_fragment": "  let sphere (dimension : ℕ) :=\n    Metric.sphere (0 : EuclideanSpace ℝ (Fin (dimension + 1))) 1\n  let collapseSetoid {X : Type w} (C : Set X) : Setoid X :=\n    { r := fun x y => x = y ∨ (x ∈ C ∧ y ∈ C)\n      iseqv := ⟨fun _ => Or.inl rfl,\n        by\n          rintro x y (h | ⟨hx, hy⟩)\n          · exact Or.inl h.symm\n          · exact Or.inr ⟨hy, hx⟩,\n        by\n          rintro x y z (rfl | ⟨hx, hy⟩) hz\n          · exact hz\n          · rcases hz with rfl | ⟨_, hz⟩\n            · exact Or.inr ⟨hx, hy⟩\n            · exact Or.inr ⟨hx, hz⟩⟩ }\n  let wedge {J : Type w} {Z : J → Type} (basepoints : ∀ j, Z j) :=\n    Quotient (collapseSetoid\n      ({x | x = Sum.inl () ∨ ∃ j, x = Sum.inr ⟨j, basepoints j⟩} :\n        Set (Unit ⊕ (Σ j, Z j))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $H$ has property $P$ if $I(H)$ is contractible, homotopy equivalent to a wedge of spheres, or homotopy equivalent to a disjoint union of wedges of spheres.",
+      "id": "three_homotopy_alternatives",
+      "lean_fragment": "  let propertyP (X : Type u) [TopologicalSpace X] : Prop :=\n    ContractibleSpace X ∨\n      (∃ (J : Type w) (dimension : J → ℕ) (basepoints : ∀ j, sphere (dimension j)),\n        Nonempty (X ≃ₕ wedge basepoints)) ∨\n      (∃ (A : Type v) (J : A → Type w) (dimension : ∀ a, J a → ℕ)\n          (basepoints : ∀ a j, sphere (dimension a j)),\n        Nonempty (X ≃ₕ (Σ a : A, wedge (basepoints a))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $H[S]$ for the subgraph induced by $S$. The class $\\mathcal{W}$ consists of the graphs $H$ for which $H[S]$ has property $P$ for every $S\\subseteq V(H)$, including the empty set.",
+      "id": "hereditary_class",
+      "lean_fragment": "  let hereditaryW {V : Type u} [DecidableEq V] (G : SimpleGraph V) : Prop :=\n    ∀ S : Set V, propertyP (independenceSpace (G.induce S))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be a finite simple bipartite graph in $\\mathcal{W}$. For every positive integer $n$, does the categorical product $G\\times P_n$ also belong to $\\mathcal{W}$?\n\nEquivalently, for every such $G$, every $n\\ge 1$, and every vertex subset $S\\subseteq V(G)\\times V(P_n)$, does the independence complex of $(G\\times P_n)[S]$ have one of the homotopy types in property $P$ below?",
+      "id": "complete_question_and_direction",
+      "lean_fragment": "  ∀ {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n    (∃ color : V → Bool, ∀ x y : V, G.Adj x y → color x ≠ color y) →\n    hereditaryW G →\n    ∀ n : ℕ, 0 < n →\n      let product : SimpleGraph (V × Fin n) :=\n        { Adj := fun x y => G.Adj x.1 y.1 ∧\n            (x.2.val + 1 = y.2.val ∨ y.2.val + 1 = x.2.val)\n          symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.elim Or.inr Or.inl⟩⟩\n          loopless := ⟨fun x h => G.loopless.irrefl x.1 h.1⟩ }\n      hereditaryW product",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5641b4ead3f846c94bc9db1ffaf07a3e0b3140e3",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement preserves the arbitrary finite bipartite factor, every positive path order, and every induced vertex subset of the product. It models the actual independence realization and all three permitted homotopy types, including the empty realization.",
+      "credit": "Andrés Carnero Bravo posed Question Thirteen in Section Three of On independence complexes of graph products, on printed page five of the cited November 2025 version. Theorem Ten and Corollary Eleven treat the whole product and Corollary Twelve establishes the hereditary case for the two-vertex path.",
+      "motivation": "Induced subgraphs can have more complicated independence complexes than the entire product graph. This question asks whether the hereditary sphere-wedge homotopy property of a bipartite graph survives taking its categorical product with a path of arbitrary positive order.",
+      "statement": "Let $G$ be a finite simple bipartite graph in $\\mathcal{W}$. For every positive integer $n$, does the categorical product $G\\times P_n$ also belong to $\\mathcal{W}$?\n\nEquivalently, for every such $G$, every $n\\ge 1$, and every vertex subset $S\\subseteq V(G)\\times V(P_n)$, does the independence complex of $(G\\times P_n)[S]$ have one of the homotopy types in property $P$ below?",
+      "title": "Hereditary homotopy types for categorical products of bipartite graphs with paths"
+    },
+    "zh": {
+      "contribution": "形式化陈述保留任意有限简单二部图、任意正阶路径以及积图任意诱导顶点集的量词，使用独立复形的实际几何实现，并完整表达三种允许的同伦类型及空实现情形。",
+      "credit": "Andrés Carnero Bravo 在二零二五年十一月版本的《On independence complexes of graph products》第三节第五页提出第十三问。定理十和推论十一研究整个积图的同伦类型，推论十二证明二顶点路径情形的遗传结论。",
+      "motivation": "积图的诱导子图的独立复形可能比整个积图的独立复形复杂。本题询问二部图所具有的遗传球面楔同伦性质是否在与任意正阶路径取范畴积后仍然成立。",
+      "statement": "设 $G$ 是属于 $\\mathcal{W}$ 的有限简单二部图。对每个正整数 $n$，范畴积 $G\\times P_n$ 是否也属于 $\\mathcal{W}$？\n\n等价地，对每个这样的 $G$、每个 $n\\ge 1$ 和每个顶点子集 $S\\subseteq V(G)\\times V(P_n)$，诱导子图 $(G\\times P_n)[S]$ 的独立复形是否都具有下文性质 $P$ 所列的同伦类型之一？",
+      "title": "二部图与路径的范畴积是否保持独立复形的遗传同伦性质"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-074118-6413-HereditarySphereWedgesForBipartiteCategoricalPathProducts",
+  "review_scope": {
+    "boundary_cases": "Unit spheres include dimension zero, empty wedges are points, and empty outer coproducts are empty spaces. The paper leaves the vertexless convention implicit, and the frozen text and Lean make it explicit while retaining the same nonempty obligations. One-vertex and two-vertex paths are included.",
+    "correspondence": {
+      "conclusion": "Every induced subgraph of the categorical product has an independence realization that is contractible, homotopy equivalent to a sphere wedge, or homotopy equivalent to a disjoint union of sphere wedges.",
+      "correspondence": "A Boolean coloring encodes bipartiteness and the path vertex numbering is shifted by one relative to the paper. Induced vertex subsets, independence realizations, ordinary wedge quotients and homotopy equivalence give the full hereditary assertion in both directions of the stated equivalence between W and its expansion.",
+      "definitions": "Section Two pages two and three supplies simple graphs, paths, categorical adjacency, the independence complex, its realization convention, and the three homotopy alternatives of property P and hereditary class W. The Lean definitions instantiate these objects directly.",
+      "hypotheses": "Every finite simple bipartite graph whose every induced subgraph has property P is allowed. The path has arbitrary positive order. No assumption of connectivity, nonempty first factor, stronger hereditary SP, or fixed bound on path order is added.",
+      "reviewer": "site-review-geh1aG3RIkzc2P0edHeQfIO8k-s7d-KR2UROd5zxaWc",
+      "scope": "This is the independent numbered Question Thirteen in the original author paper. Question Eighteen separately asks for the hereditary SP property for two paths. Question Twenty-two concerns lexicographic product and the registered team solution for that question is outside this target. Corollary Twelve is only a special case.",
+      "source_statement": "On independence complexes of graph products by Andrés Carnero Bravo, arXiv version two dated November 2025, Section Three, Question Thirteen, printed and PDF page five, asks whether categorical products with paths preserve W for bipartite graphs in W."
+    },
+    "dependencies": "Only the frozen Mathlib-based definitions are used for the target. Static textual correspondence was checked against the exact bytes, and elaboration and proposition verification are deferred to the server and repository CI. No premise is delegated to the separate team lexicographic-product result.",
+    "domains": "Finite simple graphs on arbitrary finite vertex types, a witness of bipartiteness, every positive natural path order, and the full set of subsets of the product vertex type. Real coordinate simplices realize finite independent faces.",
+    "nonvacuity": "An edgeless graph on one vertex has a bipartite coloring and its only induced realizations are a point and the empty space, both allowed by property P. The path order is unrestricted among positive integers.",
+    "preparer": "site-publication-5641b4ead3f846c94bc9db1ffaf07a3e0b3140e3",
+    "reviewer": "site-review-geh1aG3RIkzc2P0edHeQfIO8k-s7d-KR2UROd5zxaWc",
+    "source_sha256": "35047a58d4829d3239bbc8063bd88c2b08bd1f3330f1f5f6fc720f8d49969836",
+    "target_digest": "bf6fb5b2ada63a4d2a34333121ed52d6f934b05b8a765c2021fe07ed5ce59f84"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrés Carnero Bravo"
+    ],
+    "locator": "Question Thirteen in Section Three, on printed page five and the fifth page of the PDF.",
+    "path": "README.md",
+    "prior_credit": "Carnero Bravo proposed Question Thirteen. His Theorem Ten computes the homotopy type of the whole product in terms of the product with the two-vertex path. Corollary Eleven specializes that calculation to bipartite graphs. Corollary Twelve proves the hereditary conclusion for the two-vertex path.",
+    "revision": "5641b4ead3f846c94bc9db1ffaf07a3e0b3140e3",
+    "sha256": "35047a58d4829d3239bbc8063bd88c2b08bd1f3330f1f5f6fc720f8d49969836"
+  },
+  "source_digest": "35047a58d4829d3239bbc8063bd88c2b08bd1f3330f1f5f6fc720f8d49969836",
+  "sources": {
+    "README.md": {
+      "sha256": "35047a58d4829d3239bbc8063bd88c2b08bd1f3330f1f5f6fc720f8d49969836"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Combination\nimport Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.Topology.Homeomorph.Quotient\nimport Mathlib.Topology.Homotopy.Contractible\n\nopen Set Topology\nopen scoped ContinuousMap\n\nuniverse u v w\n\ndef wishpool_target_prop : Prop :=\n  let sphere (dimension : ℕ) :=\n    Metric.sphere (0 : EuclideanSpace ℝ (Fin (dimension + 1))) 1\n  let collapseSetoid {X : Type w} (C : Set X) : Setoid X :=\n    { r := fun x y => x = y ∨ (x ∈ C ∧ y ∈ C)\n      iseqv := ⟨fun _ => Or.inl rfl,\n        by\n          rintro x y (h | ⟨hx, hy⟩)\n          · exact Or.inl h.symm\n          · exact Or.inr ⟨hy, hx⟩,\n        by\n          rintro x y z (rfl | ⟨hx, hy⟩) hz\n          · exact hz\n          · rcases hz with rfl | ⟨_, hz⟩\n            · exact Or.inr ⟨hx, hy⟩\n            · exact Or.inr ⟨hx, hz⟩⟩ }\n  let wedge {J : Type w} {Z : J → Type} (basepoints : ∀ j, Z j) :=\n    Quotient (collapseSetoid\n      ({x | x = Sum.inl () ∨ ∃ j, x = Sum.inr ⟨j, basepoints j⟩} :\n        Set (Unit ⊕ (Σ j, Z j))))\n  let propertyP (X : Type u) [TopologicalSpace X] : Prop :=\n    ContractibleSpace X ∨\n      (∃ (J : Type w) (dimension : J → ℕ) (basepoints : ∀ j, sphere (dimension j)),\n        Nonempty (X ≃ₕ wedge basepoints)) ∨\n      (∃ (A : Type v) (J : A → Type w) (dimension : ∀ a, J a → ℕ)\n          (basepoints : ∀ a j, sphere (dimension a j)),\n        Nonempty (X ≃ₕ (Σ a : A, wedge (basepoints a))))\n  let independenceSpace {V : Type u} [DecidableEq V] (G : SimpleGraph V) :=\n    {x : V → ℝ // ∃ faces : Finset V,\n      (faces.Nonempty ∧ G.IsIndepSet (faces : Set V)) ∧\n      x ∈ convexHull ℝ ((fun a : V => Pi.single a (1 : ℝ)) '' (faces : Set V))}\n  let hereditaryW {V : Type u} [DecidableEq V] (G : SimpleGraph V) : Prop :=\n    ∀ S : Set V, propertyP (independenceSpace (G.induce S))\n  ∀ {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n    (∃ color : V → Bool, ∀ x y : V, G.Adj x y → color x ≠ color y) →\n    hereditaryW G →\n    ∀ n : ℕ, 0 < n →\n      let product : SimpleGraph (V × Fin n) :=\n        { Adj := fun x y => G.Adj x.1 y.1 ∧\n            (x.2.val + 1 = y.2.val ∨ y.2.val + 1 = x.2.val)\n          symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.elim Or.inr Or.inl⟩⟩\n          loopless := ⟨fun x h => G.loopless.irrefl x.1 h.1⟩ }\n      hereditaryW product\n",
+    "state": "preparing",
+    "target_digest": "bf6fb5b2ada63a4d2a34333121ed52d6f934b05b8a765c2021fe07ed5ce59f84"
+  },
+  "target_id": "proposition"
+}
