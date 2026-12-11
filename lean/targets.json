@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-074118-6413-HereditarySphereWedgesForBipartiteCategoricalPathProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple bipartite graph in $\\mathcal{W}$. For every positive integer $n$, does the categorical product $G\\times P_n$ also belong to $\\mathcal{W}$?\n\nEquivalently, for every such $G$, every $n\\ge 1$, and every vertex subset $S\\subseteq V(G)\\times V(P_n)$, does the independence complex of $(G\\times P_n)[S]$ have one of the homotopy types in property $P$ below?",
+          "title": "Hereditary homotopy types for categorical products of bipartite graphs with paths",
+          "value": "The question asks whether taking the categorical product with a path preserves the sphere-wedge homotopy types allowed for independence complexes of all induced subgraphs of a bipartite graph."
+        },
+        "zh": {
+          "statement": "设 $G$ 是属于 $\\mathcal{W}$ 的有限简单二部图。对每个正整数 $n$，范畴积 $G\\times P_n$ 是否也属于 $\\mathcal{W}$？\n\n等价地，对每个这样的 $G$、每个 $n\\ge 1$ 和每个顶点子集 $S\\subseteq V(G)\\times V(P_n)$，诱导子图 $(G\\times P_n)[S]$ 的独立复形是否都具有下文性质 $P$ 所列的同伦类型之一？",
+          "title": "二部图与路径的范畴积是否保持独立复形的遗传同伦性质",
+          "value": "本题问，与路径取范畴积是否保持二部图所有诱导子图的独立复形所满足的球面楔同伦类型条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrés Carnero Bravo"
+        ],
+        "locator": "Question Thirteen in Section Three, on printed page five and the fifth page of the PDF.",
+        "path": "README.md",
+        "prior_credit": "Carnero Bravo proposed Question Thirteen. His Theorem Ten computes the homotopy type of the whole product in terms of the product with the two-vertex path. Corollary Eleven specializes that calculation to bipartite graphs. Corollary Twelve proves the hereditary conclusion for the two-vertex path.",
+        "revision": "5641b4ead3f846c94bc9db1ffaf07a3e0b3140e3",
+        "sha256": "35047a58d4829d3239bbc8063bd88c2b08bd1f3330f1f5f6fc720f8d49969836"
+      },
+      "state": "preparing",
+      "target_digest": "bf6fb5b2ada63a4d2a34333121ed52d6f934b05b8a765c2021fe07ed5ce59f84"
+    }
+  }
 }
