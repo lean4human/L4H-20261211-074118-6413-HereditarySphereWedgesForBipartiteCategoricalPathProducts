@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Neither the paper question nor the target requires connectedness, positive order of the first graph, minimum degree, or membership in the stronger hereditary SP class.",
+      "clause": "finite_simple_bipartite_input",
+      "conclusion": "These hypotheses govern the implication that the categorical product with every positive-order path belongs to the hereditary class.",
+      "definitions": "SimpleGraph represents an undirected loopless graph. A Boolean color assignment with distinct colors across each adjacency is equivalent to partition into two independent sets.",
+      "dependencies": "The finite domain uses Fintype and DecidableEq, and SimpleGraph supplies symmetry and irreflexivity. The Boolean coloring is an existential mathematical hypothesis.",
+      "hypotheses": "The Boolean coloring exists and hereditaryW holds for the same input graph. Both are antecedents, retaining the bipartite and hereditary assumptions of Question Thirteen.",
+      "nonvacuity": "The one-vertex edgeless graph admits a constant Boolean coloring. The nonempty induced realization is a point and the empty realization is permitted by the P coproduct alternative.",
+      "quantifiers": "The source ranges over arbitrary finite simple bipartite graphs in the hereditary class. The outer implicit vertex type is universally quantified together with its finite enumeration and decidable equality.",
+      "scope_and_credit": "The bipartite restriction is explicit in Carnero Bravo Question Thirteen, Section Three, printed page five. The distinct lexicographic question uses different input assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to one, neither successor equation can hold. For n equal to two, the specified path is the single-edge path of Corollary Twelve. Larger n remain unrestricted.",
+      "clause": "path_and_categorical_adjacency",
+      "conclusion": "The product adjacency is the conjunction of the original graph adjacency and path adjacency. The symmetry and looplessness fields check simple graph structure for this relation.",
+      "definitions": "Fin n numbers vertices from zero through n minus one. Shifting by one gives the source path. The disjunction of successor equalities says that the two path coordinates differ by one.",
+      "dependencies": "The product vertex type, Fin values, and the two successor equalities implement the vertex and edge definitions of Section Two on page two.",
+      "hypotheses": "The same graph satisfying the original coloring and hereditary hypotheses is used for every n. The path is defined by its order, with no upper bound on n.",
+      "nonvacuity": "There is a path for every positive order. The relation defines a graph even for an edgeless first factor and a one-vertex path.",
+      "quantifiers": "For every natural number n with strictly positive value, all pairs of vertices of the product are subject to the specified adjacency relation.",
+      "scope_and_credit": "The conjunction corresponds to the categorical product of Section Two, not the Cartesian, strong or lexicographic edge relation. Question Thirteen uses exactly this product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty face contributes no geometric points. A graph with no vertices has empty realization, while each single vertex of a nonempty simple graph contributes its one-point simplex.",
+      "clause": "independence_complex_realization",
+      "conclusion": "The geometric realization of all independent faces, rather than a face poset or a homology invariant, is the space on which each property P is tested.",
+      "definitions": "Pi.single gives the coordinate vector with value one at a selected vertex and zero elsewhere. The convex hull of these vectors is the geometric simplex of a face, and their union is realized as a subtype with the induced topology.",
+      "dependencies": "The model uses the real coordinate product, Finset, SimpleGraph.IsIndepSet, convexHull and the subspace topology. These express the standard realization of a finite simplicial complex.",
+      "hypotheses": "The finite graph uses decidable equality for the coordinate vectors and finite vertex faces. Independence uses G.IsIndepSet, with no additional graph constraint.",
+      "nonvacuity": "Every graph with at least one vertex has a singleton independent face, so its realization is inhabited. The empty realization is explicitly handled in the property P clause.",
+      "quantifiers": "A point belongs to the realization precisely when some nonempty finite vertex set that is independent has a coordinate simplex containing that point.",
+      "scope_and_credit": "Section Two, pages two and three identifies complexes with their geometric realizations and defines the independence complex by independent vertex sets. The coordinate model implements that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero gives the two-point sphere. The empty index type leaves only the Unit summand, so the empty inner wedge is a point.",
+      "clause": "spheres_and_ordinary_wedges",
+      "conclusion": "The quotient of the topological sum is the ordinary wedge with a common distinguished point. This is the actual sphere-wedge topology used in the property P alternatives.",
+      "definitions": "The sphere is the radius-one sphere about zero in Euclidean space of dimension one more than its sphere dimension. The quotient identifies the chosen points and the extra Unit point and leaves all other points distinct.",
+      "dependencies": "Metric.sphere, EuclideanSpace, the sum and dependent sum topologies, Setoid and the quotient topology provide the sphere and basepoint identification model.",
+      "hypotheses": "Each summand has a chosen point supplied as part of the wedge data. The equivalence relation supplies equality or simultaneous membership in the collapsed set.",
+      "nonvacuity": "Every nonnegative-dimensional unit sphere has a point, for example a unit coordinate vector. The construction is also inhabited when the index type is empty.",
+      "quantifiers": "The dimension is any natural number. A wedge is indexed by an arbitrary type with one chosen basepoint in each space. The construction has no imposed finite index restriction.",
+      "scope_and_credit": "Carnero Bravo uses ordinary wedges of spheres in Section Two. Basepoint and empty-wedge conventions in the frozen manuscript make the standard meaning explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outer index can be empty and realizes the empty space. Inner indices can be empty and give point components. Zero-dimensional spheres remain allowed.",
+      "clause": "three_homotopy_alternatives",
+      "conclusion": "The actual unsuspended space is contractible or has either of the two specified types. The coproduct keeps different wedges disjoint, including their basepoints.",
+      "definitions": "ContractibleSpace gives the first alternative. Nonempty of a homotopy equivalence to the wedge gives the second. The dependent sum of wedges gives the topological disjoint union in the third.",
+      "dependencies": "The target uses the ordinary topological sum, quotient and homotopy-equivalence structures and ContractibleSpace. The formula concerns homotopy type itself, without suspension or a homology surrogate.",
+      "hypotheses": "The input to propertyP carries a TopologicalSpace instance supplied by the geometric realization. No connectedness or dimension restriction is added to the property.",
+      "nonvacuity": "A point satisfies contractibility and a zero-inner-index wedge model. The empty realization has an equivalence to the empty outer coproduct, making the empty-subgraph obligation satisfiable.",
+      "quantifiers": "Property P has three alternatives. The last two quantify existentially over index types, natural sphere dimensions, basepoints and an actual homotopy equivalence.",
+      "scope_and_credit": "Section Two immediately before the class definitions distinguishes property P from the stronger property SP. The third alternative is explicitly present in the source and faithfully retained.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal subset ranges over the empty set and the full vertex set as well as every proper subset. The coproduct convention covers the empty case.",
+      "clause": "hereditary_class",
+      "conclusion": "The hereditary class conclusion applies to all induced subgraphs of the product and hence includes the full product as one instance.",
+      "definitions": "G.induce S restricts the vertex type to the subtype S and preserves precisely the edges of G with both endpoints in S. The hereditary predicate composes this with the independence realization and propertyP.",
+      "dependencies": "Set and SimpleGraph.induce supply arbitrary vertex subset restriction. The previously defined propertyP and independenceSpace determine each induced-subgraph obligation.",
+      "hypotheses": "The input hereditaryW assumption requires the property for every induced vertex set, not merely for the full graph. The same predicate is the goal for the product.",
+      "nonvacuity": "The definition permits graphs whose singleton realizations are points, including a one-vertex graph. Thus hereditaryW is a genuine graph property rather than an impossible premise.",
+      "quantifiers": "For every subset S of the vertex type, the property P holds for the independence realization of the graph induced on S. This universal clause is used for both the input and the output.",
+      "scope_and_credit": "The class W in Section Two, printed page three, is defined by property P for any induced subgraph. The manuscript explicitly supplies the empty realization convention that the paper leaves implicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both one- and two-vertex paths are included. All selected subsets, including nonrectangular and empty ones, are covered. The positive path order matches the working path convention of the paper.",
+      "clause": "complete_question_and_direction",
+      "conclusion": "The frozen positive proposition asserts closure under categorical product with every positive-order path. The open question may be resolved by proving that proposition or by proving its negation.",
+      "definitions": "The product on V times Fin n, its adjacency, and the hereditary predicate have the meanings checked in the preceding clauses. The expanded manuscript statement is exactly the final predicate unfolded.",
+      "dependencies": "The product structure uses the explicit edge relation. The previously defined hereditaryW imposes the full realization-level property with the standard topological constructions.",
+      "hypotheses": "The implication has the bipartite and W premises of Question Thirteen and the positive path order. There is no extra stronger hereditary SP hypothesis, second arbitrary graph hypothesis, or rectangle condition.",
+      "nonvacuity": "The source assumptions admit the one-vertex edgeless graph and every positive n. This ensures the universal implication is not supported solely through impossible input assumptions.",
+      "quantifiers": "Universally quantify the original finite graph, require its coloring and hereditaryW, then quantify every positive natural order. Expanding the final hereditaryW quantifies every vertex subset of the product.",
+      "scope_and_credit": "The source is the independently posed numbered Question Thirteen on page five. Corollary Twelve proves only the two-vertex path case. The registered team result on Question Twenty-two concerns a different lexicographic product and does not settle this goal.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2dc4667529e31cb0f7954edb7bbc2865ecf839ccb7a0e21144f6ad45719fc29",
+  "repository": "lean4human/L4H-20261211-074118-6413-HereditarySphereWedgesForBipartiteCategoricalPathProducts",
+  "reviewer_operation": "site-review-geh1aG3RIkzc2P0edHeQfIO8k-s7d-KR2UROd5zxaWc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the complete universally quantified Question Thirteen as a positive proposition, with its original author, version and page corrected to page five. The source definitions in Section Two supply the graph product, independence complex and hereditary P class. The clauses above account for the input graph, bipartite coloring, path order and exact categorical adjacency, geometric realization, ordinary sphere wedges and all three P alternatives, universal induced-subset condition and the full direction of the target. The empty conventions make the paper’s implicit boundary explicit. The decoded English and Chinese statements agree with each other and with the frozen source and target. The whole-product formulas and the two-vertex-path corollary do not cover arbitrary induced subsets at arbitrary path orders, and the registered lexicographic result belongs to Question Twenty-two. No independent original condition or required conclusion is omitted.",
+  "source_digest": "35047a58d4829d3239bbc8063bd88c2b08bd1f3330f1f5f6fc720f8d49969836",
+  "target_id": "proposition"
+}

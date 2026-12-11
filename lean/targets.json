@@ -24,6 +24,30 @@
           "value": "本题问，与路径取范畴积是否保持二部图所有诱导子图的独立复形所满足的球面楔同伦类型条件。"
         }
       },
+      "review": {
+        "boundary_cases": "Unit spheres include dimension zero, empty wedges are points, and empty outer coproducts are empty spaces. The paper leaves the vertexless convention implicit, and the frozen text and Lean make it explicit while retaining the same nonempty obligations. One-vertex and two-vertex paths are included.",
+        "correspondence": {
+          "conclusion": "Every induced subgraph of the categorical product has an independence realization that is contractible, homotopy equivalent to a sphere wedge, or homotopy equivalent to a disjoint union of sphere wedges.",
+          "correspondence": "A Boolean coloring encodes bipartiteness and the path vertex numbering is shifted by one relative to the paper. Induced vertex subsets, independence realizations, ordinary wedge quotients and homotopy equivalence give the full hereditary assertion in both directions of the stated equivalence between W and its expansion.",
+          "definitions": "Section Two pages two and three supplies simple graphs, paths, categorical adjacency, the independence complex, its realization convention, and the three homotopy alternatives of property P and hereditary class W. The Lean definitions instantiate these objects directly.",
+          "hypotheses": "Every finite simple bipartite graph whose every induced subgraph has property P is allowed. The path has arbitrary positive order. No assumption of connectivity, nonempty first factor, stronger hereditary SP, or fixed bound on path order is added.",
+          "reviewer": "site-review-geh1aG3RIkzc2P0edHeQfIO8k-s7d-KR2UROd5zxaWc",
+          "scope": "This is the independent numbered Question Thirteen in the original author paper. Question Eighteen separately asks for the hereditary SP property for two paths. Question Twenty-two concerns lexicographic product and the registered team solution for that question is outside this target. Corollary Twelve is only a special case.",
+          "source_statement": "On independence complexes of graph products by Andrés Carnero Bravo, arXiv version two dated November 2025, Section Three, Question Thirteen, printed and PDF page five, asks whether categorical products with paths preserve W for bipartite graphs in W."
+        },
+        "dependencies": "Only the frozen Mathlib-based definitions are used for the target. Static textual correspondence was checked against the exact bytes, and elaboration and proposition verification are deferred to the server and repository CI. No premise is delegated to the separate team lexicographic-product result.",
+        "domains": "Finite simple graphs on arbitrary finite vertex types, a witness of bipartiteness, every positive natural path order, and the full set of subsets of the product vertex type. Real coordinate simplices realize finite independent faces.",
+        "evidence": {
+          "audit_sha256": "3467372f53fec25e7822ccdebd17752fa1c2d434c8b0d6d37fff3f7e67180ec8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2dc4667529e31cb0f7954edb7bbc2865ecf839ccb7a0e21144f6ad45719fc29"
+        },
+        "nonvacuity": "An edgeless graph on one vertex has a bipartite coloring and its only induced realizations are a point and the empty space, both allowed by property P. The path order is unrestricted among positive integers.",
+        "preparer": "site-publication-5641b4ead3f846c94bc9db1ffaf07a3e0b3140e3",
+        "reviewer": "site-review-geh1aG3RIkzc2P0edHeQfIO8k-s7d-KR2UROd5zxaWc",
+        "source_sha256": "35047a58d4829d3239bbc8063bd88c2b08bd1f3330f1f5f6fc720f8d49969836",
+        "target_digest": "bf6fb5b2ada63a4d2a34333121ed52d6f934b05b8a765c2021fe07ed5ce59f84"
+      },
       "source": {
         "authors": [
           "Andrés Carnero Bravo"
@@ -34,7 +58,7 @@
         "revision": "5641b4ead3f846c94bc9db1ffaf07a3e0b3140e3",
         "sha256": "35047a58d4829d3239bbc8063bd88c2b08bd1f3330f1f5f6fc720f8d49969836"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bf6fb5b2ada63a4d2a34333121ed52d6f934b05b8a765c2021fe07ed5ce59f84"
     }
   }
